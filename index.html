@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Pages - Nursery Rhymes</title>
+<meta name="claude:search" content="A colourful website for a children's YouTube channel of 3D animated nursery rhymes and kids songs. Visitors meet the chinchilla family and their animal friends on character cards, read about the channel and find its social links. It looks like an illustrated storybook with a snowy night garden, rounded playful lettering and bright red and gold accents.">
+<meta name="description" content="Meet Chip and the Storyfluffs family! 3D animated nursery rhymes, kids songs and cozy cartoons for toddlers and preschoolers.">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light dark;
+--night:#1c2463;--night2:#2d2f86;--gold:#ffc83d;--red:#e5383b;
+--bg:light-dark(#ffffff,#12163d);--soft:light-dark(#eef4ff,#1a1f52);--ink:light-dark(#1b1f45,#f3f4ff);--mute:light-dark(#4a4f78,#c3c7ee);--card:light-dark(#ffffff,#20266a);--line:light-dark(#dfe6f7,#2f3684)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,nav a,.btn{font-family:Fredoka,Nunito,system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:700}
+h3{font-size:26px;font-weight:600}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--night);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:23px;margin-right:auto}
+.logo b{color:var(--gold)}
+.logo .mark{width:46px;height:46px;border-radius:50%;background:var(--gold);overflow:hidden;flex:none;border:3px solid #fff}
+.logo .mark img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.5) translateY(14%)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:17px;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.on{background:var(--gold);color:var(--night)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 70%,#5b3e9c 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:56px 110px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.hero p{font-size:19px;color:#e3e5ff}
+.btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-weight:600;font-size:19px;text-decoration:none;border:0;cursor:pointer}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 6px 0 #a3191c}
+.btn.red:hover{transform:translateY(2px);box-shadow:0 4px 0 #a3191c}
+.btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn svg{width:24px;height:24px}
+.stage{position:relative;aspect-ratio:16/11}
+.stage .scene{position:absolute;inset:0 0 12% 0;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.stage .scene img{width:100%;height:100%;object-fit:cover}
+.stage .pop{position:absolute;bottom:0;height:72%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.stage .p1{left:-4%;height:60%}
+.stage .p2{left:30%;height:80%;z-index:2}
+.stage .p3{right:-2%;height:62%}
+.snow{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--bg)}
+.flakes span{position:absolute;color:#fff;opacity:.7;font-size:14px;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(560px)}}
+
+/* sections */
+section{padding:64px 0}
+.soft{background:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--mute);margin:0}
+.link{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;text-decoration:none;border-bottom:4px solid var(--gold);padding-bottom:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.mini{background:var(--card);border-radius:24px;padding:18px 18px 20px;text-decoration:none;display:flex;flex-direction:column;border:2px solid var(--line);transition:transform .2s}
+.mini:hover{transform:translateY(-4px) rotate(-1deg)}
+.mini .pic{height:200px;border-radius:18px;display:flex;align-items:end;justify-content:center;margin-bottom:14px;padding-top:12px}
+.mini .pic img{max-height:100%;width:auto}
+.mini h3{font-size:22px;margin:0}
+.mini small{color:var(--mute);font-size:15px}
+
+.watch{background:var(--red);color:#fff}
+.watch .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.watch img{border-radius:22px;border:6px solid #fff;transform:rotate(1.5deg);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.watch p{color:#ffe3e3}
+.watch .btn{background:#fff;color:var(--red)}
+
+/* character page */
+.pagehead{background:var(--night);color:#fff;padding:48px 0 90px;position:relative;overflow:hidden}
+.pagehead p{color:#dfe2ff;font-size:19px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.tabs a{font-family:Fredoka,sans-serif;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;background:var(--card);border:2px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+.char{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:32px;padding:28px 34px;margin-bottom:26px;scroll-margin-top:90px}
+.char:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.char:nth-child(even) .pic{order:2}
+.char .pic{border-radius:26px;height:360px;display:flex;align-items:end;justify-content:center;padding-top:16px}
+.char .pic img{max-height:100%;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.char h3{font-size:38px;margin:0}
+.role{font-family:Fredoka,sans-serif;font-weight:500;font-size:19px;color:var(--red);margin:2px 0 14px}
+:root[data-theme=dark] .role{color:#ff8a8c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .role{color:#ff8a8c}}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;padding:0;list-style:none}
+.traits li{font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;background:var(--soft)}
+.fav{font-size:16px;color:var(--mute);margin:0}
+.fav b{color:var(--ink)}
+
+/* about / contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.two img{border-radius:26px;border:6px solid var(--card);box-shadow:0 14px 40px rgba(0,0,0,.15)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:30px}
+.fact{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+.fact b{font-family:Fredoka,sans-serif;font-size:21px;display:block;margin-bottom:4px}
+.fact span{color:var(--mute);font-size:16px}
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.social{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:22px;text-decoration:none;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;min-height:84px}
+.social small{display:block;font-family:Nunito,sans-serif;font-weight:600;font-size:14px;opacity:.9}
+.social svg{width:38px;height:38px;flex:none}
+.yt{background:#e5383b}.tt{background:#151515}.ig{background:linear-gradient(135deg,#f9a03f,#e1306c 55%,#833ab4)}
+.note{background:var(--soft);border-radius:24px;padding:24px 28px;margin-top:30px;border:2px dashed var(--line)}
+
+footer{background:var(--night);color:#cfd3ff;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer a{color:#fff}
+
+.view{display:none}.view.on{display:block}
+/* picture backgrounds per character */
+.c1{background:#ffe7c2}.c2{background:#ffd9dc}.c3{background:#dce9ff}.c4{background:#ffdcee}.c5{background:#efe4d3}.c6{background:#d8f1ef}.c7{background:#eadfd8}.c8{background:#d9ecdb}.c9{background:#ffe9b8}.c10{background:#f9e0ea}.c11{background:#d9ecff}.c12{background:#ffdcd5}
+:root[data-theme=dark] .pic{background-blend-mode:multiply;filter:saturate(.85) brightness(.92)}
+
+@media(max-width:860px){
+ .hero .wrap,.watch .wrap,.two{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{padding-block:36px 100px}
+ .char,.char:nth-child(even){grid-template-columns:minmax(0,1fr);padding:22px}
+ .char:nth-child(even) .pic{order:0}
+ .char .pic{height:300px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#home"><span class="mark"><img src="img/chip_day.webp" alt=""></span><span>Magic <b>Pages</b></span></a>
+  <nav aria-label="Main">
+   <a href="#home" data-v="home">Home</a>
+   <a href="#characters" data-v="characters">Characters</a>
+   <a href="#about" data-v="about">About</a>
+   <a href="#contact" data-v="contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="view" id="v-home">
+ <div class="hero">
+  <div class="flakes" aria-hidden="true"></div>
+  <div class="wrap">
+   <div>
+    <h1>Little paws, big storybook adventures</h1>
+    <p>Meet Chip, a curious little chinchilla, his family the Storyfluffs and a garden full of friends. Sing along to nursery rhymes, kids songs and cozy cartoons made for toddlers and preschoolers.</p>
+    <div class="btns">
+     <a class="btn red yt-link" href="https://www.youtube.com/@magicpagesnurseryrhymes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>Watch on YouTube</a>
+     <a class="btn ghost" href="#characters">Meet the characters</a>
+    </div>
+   </div>
+   <div class="stage">
+    <div class="scene"><img src="img/garden.webp" alt="Chip's snowy garden at night with a lit Christmas tree, a wooden house and a snowman"></div>
+    <img class="pop p1" src="img/tix.webp" alt="Tix">
+    <img class="pop p2" src="img/chip_day.webp" alt="Chip">
+    <img class="pop p3" src="img/toby.webp" alt="Toby">
+   </div>
+  </div>
+  <svg class="snow" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c80-30 160-30 240 0s160 30 240 0 160-30 240 0 160 30 240 0 160-30 240 0 160 30 240 0v30H0z"/></svg>
+ </div>
+
+ <section>
+  <div class="wrap">
+   <div class="head"><div><h2>Meet the Storyfluffs</h2><p>A big, warm chinchilla family who live in a cozy wooden house with a magical garden.</p></div><a class="link" href="#characters">All characters</a></div>
+   <div class="grid" id="famGrid"></div>
+  </div>
+ </section>
+
+ <section class="soft">
+  <div class="wrap">
+   <div class="head"><div><h2>Chip's best friends</h2><p>Snowball fights, sleigh rides and singing in the garden.</p></div><a class="link" href="#characters">See them all</a></div>
+   <div class="grid" id="friendGrid"></div>
+  </div>
+ </section>
+
+ <section class="watch">
+  <div class="wrap">
+   <img src="img/ride.webp" alt="Chip and Twinkle the reindeer in the Ride with Chip music video">
+   <div>
+    <h2>Ride with Chip!</h2>
+    <p>Hop on the sleigh with Chip and Twinkle the little reindeer for a jingly Christmas music video full of snow, lights and sing-along fun.</p>
+    <div class="btns"><a class="btn yt-link" href="https://www.youtube.com/@magicpagesnurseryrhymes" target="_blank" rel="noopener">Watch now</a></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- CHARACTERS -->
+<div class="view" id="v-characters">
+ <div class="pagehead">
+  <div class="wrap">
+   <h1 style="font-size:clamp(38px,5.5vw,58px)">Our characters</h1>
+   <p>Everyone in Magic Pages walks, talks, sings and lives just like you do, only with a lot more fluff.</p>
+  </div>
+  <svg class="snow" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c80-30 160-30 240 0s160 30 240 0 160-30 240 0 160 30 240 0 160-30 240 0 160 30 240 0v30H0z"/></svg>
+ </div>
+ <section style="padding-top:30px">
+  <div class="wrap">
+   <div class="tabs"><a href="#characters" data-jump="fam">The Storyfluffs family</a><a href="#characters" data-jump="fr">Chip's friends</a></div>
+   <h2 id="fam">The Storyfluffs family</h2>
+   <div id="famList"></div>
+   <h2 id="fr" style="margin-top:50px">Chip's friends</h2>
+   <div id="friendList"></div>
+  </div>
+ </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about">
+ <div class="pagehead">
+  <div class="wrap"><h1 style="font-size:clamp(38px,5.5vw,58px)">About Magic Pages</h1><p>Every video opens like a page in a storybook.</p></div>
+  <svg class="snow" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c80-30 160-30 240 0s160 30 240 0 160-30 240 0 160 30 240 0 160-30 240 0 160 30 240 0v30H0z"/></svg>
+ </div>
+ <section style="padding-top:30px">
+  <div class="wrap">
+   <div class="two">
+    <div>
+     <h2>Songs and stories for little ones</h2>
+     <p>Magic Pages - Nursery Rhymes makes 3D animated nursery rhymes, kids songs and short cartoons for children aged 2 to 6.</p>
+     <p>Our stories follow Chip, a cheerful and curious chinchilla, as he explores the garden, laughs with his family and goes on cozy adventures with his friends. Each episode is gentle, colourful and easy to sing along to, so little ones can learn and play while parents relax.</p>
+    </div>
+    <img src="img/summer.webp" alt="Chip's garden in summer with green grass, flowers and a sunset sky">
+   </div>
+   <div class="facts">
+    <div class="fact"><b>Ages 2 to 6</b><span>Made for toddlers and preschoolers.</span></div>
+    <div class="fact"><b>Sing-along songs</b><span>Catchy nursery rhymes with easy words.</span></div>
+    <div class="fact"><b>Cozy stories</b><span>Family, friendship, kindness and fun.</span></div>
+    <div class="fact"><b>Safe for kids</b><span>No ads, no sign-up and no tracking on this site.</span></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact">
+ <div class="pagehead">
+  <div class="wrap"><h1 style="font-size:clamp(38px,5.5vw,58px)">Say hello!</h1><p>Find Chip and friends on your favourite app.</p></div>
+  <svg class="snow" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c80-30 160-30 240 0s160 30 240 0 160-30 240 0 160 30 240 0 160-30 240 0 160 30 240 0v30H0z"/></svg>
+ </div>
+ <section style="padding-top:30px">
+  <div class="wrap">
+   <div class="socials">
+    <a class="social yt yt-link" href="https://www.youtube.com/@magicpagesnurseryrhymes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg><span>YouTube<small>Magic Pages - Nursery Rhymes</small></span></a>
+    <a class="social tt" href="https://www.tiktok.com/@magicpagesnurseryrhymes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6Z"/></svg><span>TikTok<small>@magicpagesnurseryrhymes</small></span></a>
+    <a class="social ig" href="https://www.instagram.com/magicpagesnurseryrhymes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram<small>magicpagesnurseryrhymes</small></span></a>
+   </div>
+   <div class="note">
+    <h3>For parents and business inquiries</h3>
+    <p>Grown-ups can send us a message on Instagram. We read every note!</p>
+    <p style="margin:0">This website is made for families: it has no ads, no sign-up, no cookies and does not collect any personal information.</p>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Magic Pages - Nursery Rhymes. All characters and artwork belong to Magic Pages.</span>
+  <span><a href="#about">About</a> · <a href="#contact">Contact</a></span>
+ </div>
+</footer>
+
+<script>
+{
+const fam=[
+ {id:'chip',img:'chip_day',name:'Chip',role:'The curious middle brother',c:'c1',traits:['Playful','Curious explorer','Joker','Sleepyhead','Clumsy','Talented'],bio:'Chip is the happiest little chinchilla in the garden. He loves exploring every corner, telling silly jokes and turning ordinary days into big adventures. Sometimes he trips over his own tail or forgets where he put things, and sometimes he falls asleep in the middle of the fun, but he always wakes up ready for more.',fav:'Exploring the garden and sleigh rides with Twinkle'},
+ {id:'tix',img:'tix',name:'Tix',role:'The little sister and artist',c:'c2',traits:['Quick-witted','Artist','Great singer','Loves cake','Fun-loving','A little grumpy sometimes'],bio:'Tix is the youngest Storyfluff and the family artist. She paints colourful pictures, sings beautifully and always has a clever answer ready. She would do almost anything for a slice of cake, and if she gets grumpy, a song usually cheers her right up.',fav:'Painting, singing and cake'},
+ {id:'toby',img:'toby',name:'Toby',role:'The big brother and little genius',c:'c3',traits:['Math whiz','Bookworm','Researcher','Curious','Hard-working','Clever'],bio:'Toby is the oldest of the three siblings. He loves numbers, books and finding out how things work. With his round glasses and his cute submarine Splishy, he is always ready to explore, discover and share what he has learned with Chip and Tix.',fav:'Books, science and his submarine Splishy'},
+ {id:'nora',img:'nora',name:'Mommy Nora',role:'Mom and fashion designer',c:'c4',traits:['Designer','Tidy','Kind','Caring','Organised','Helps with homework'],bio:'Mommy Nora designs beautiful clothes and sells them in her very own boutique. She keeps the house neat and tidy, sets the family rules and helps the children with their homework. She can be a little strict, but her hugs are the warmest in the whole garden.',fav:'Designing new dresses and a tidy house'},
+ {id:'paddy',img:'paddy',name:'Paddy',role:'Dad and funny businessman',c:'c5',traits:['Funny','Loves jokes','Big eater','Always late','A bit messy','Businessman'],bio:'Paddy runs his own company, but at home he is the family clown. He tells the best jokes and loves food, especially Grandma Rose\'s cooking, so he always asks for seconds. He is late for work almost every morning and leaves his things everywhere, which makes Mommy Nora shake her head with a smile.',fav:'Grandma Rose\'s cooking'},
+ {id:'rose',img:'rose',name:'Grandma Rose',role:'Grandma and master chef',c:'c6',traits:['Amazing cook','Calm','Gentle','Storyteller','Loves her grandkids','Plays games'],bio:'Grandma Rose makes the most delicious food in town, and the whole house smells wonderful when she is cooking. She is calm and gentle, loves playing games with her grandchildren and reads them a bedtime story every night.',fav:'Cooking and reading bedtime stories'},
+ {id:'charlie',img:'charlie',name:'Grandpa Charlie',role:'Grandpa and fix-it expert',c:'c7',traits:['Handy','Fixes everything','Collector','Loves newspapers','Playful','Wise'],bio:'Grandpa Charlie can fix anything, from a squeaky door to a broken toy. He collects all sorts of treasures, reads his newspaper every morning and loves playing little tricks on Grandma Rose to make her laugh.',fav:'Fixing things and his collections'}
+];
+const fr=[
+ {id:'twinkle',img:'twinkle',name:'Twinkle',role:'The little reindeer',c:'c8',traits:['Brave','Fast','Loyal','Jingly'],bio:'Twinkle is a young reindeer with a green scarf and golden jingle bells. He pulls Chip\'s red sleigh across the snowy garden and is happiest when the wind is in his ears.',fav:'Sleigh rides with Chip'},
+ {id:'nutty',img:'nutty',name:'Nutty',role:'The bouncy squirrel',c:'c9',traits:['Energetic','Funny','Adventurous'],bio:'Nutty is an orange squirrel with a big fluffy tail and a cheeky grin. He is always first to start a snowball fight and first to laugh when it ends.',fav:'Snowball fights and nuts'},
+ {id:'bella',img:'bella',name:'Bella',role:'The sweet bunny',c:'c10',traits:['Kind','Gentle','Cheerful'],bio:'Bella is a soft white bunny with a pink bow on her long ear. She is kind to everyone and always makes sure no friend is left out of the game.',fav:'Building snowmen with friends'},
+ {id:'pip',img:'pip',name:'Pip',role:'The little hedgehog',c:'c11',traits:['Shy','Thoughtful','Cozy'],bio:'Pip is the smallest of the gang, a hedgehog in a snowflake sweater and blue earmuffs. He is a bit shy at first, but he is a wonderful friend.',fav:'Hot cocoa and cozy blankets'},
+ {id:'santa',img:'santa',name:'Santa Bear',role:'The Christmas visitor',c:'c12',traits:['Jolly','Generous','Magical'],bio:'A big, kind polar bear in a red velvet suit who flies a sparkly sleigh pulled by little reindeer. Every Christmas he brings a touch of magic to Chip\'s garden.',fav:'Giving presents'}
+];
+const mini=x=>`<a class="mini" href="#characters" data-to="${x.id}"><div class="pic ${x.c}"><img loading="lazy" src="img/${x.img}.webp" alt="${x.name}"></div><h3>${x.name}</h3><small>${x.role}</small></a>`;
+const full=x=>`<article class="char" id="${x.id}"><div class="pic ${x.c}"><img loading="lazy" src="img/${x.img}.webp" alt="${x.name}"></div><div><h3>${x.name}</h3><div class="role">${x.role}</div><p>${x.bio}</p><ul class="traits">${x.traits.map(t=>`<li>${t}</li>`).join('')}</ul><p class="fav"><b>Favourite thing:</b> ${x.fav}</p></div></article>`;
+document.getElementById('famGrid').innerHTML=fam.map(mini).join('');
+document.getElementById('friendGrid').innerHTML=fr.map(mini).join('');
+document.getElementById('famList').innerHTML=fam.map(full).join('');
+document.getElementById('friendList').innerHTML=fr.map(full).join('');
+
+const views=['home','characters','about','contact'];
+let pending=null;
+function show(){
+ const h=(location.hash||'#home').slice(1);
+ const v=views.includes(h)?h:'home';
+ views.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(pending){const el=document.getElementById(pending);pending=null;if(el){el.scrollIntoView({behavior:'smooth'});return}}
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-to],[data-jump]');
+ if(!a)return;
+ const id=a.dataset.to||a.dataset.jump;
+ if(location.hash==='#characters'){e.preventDefault();document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+ else pending=id;
+});
+window.addEventListener('hashchange',show);
+show();
+
+const fl=document.querySelector('.flakes');
+if(fl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ fl.innerHTML=Array.from({length:28},(_,i)=>`<span style="left:${(i*37)%100}%;top:${-(i*13)%40}px;animation-duration:${8+(i%7)}s;animation-delay:-${i%9}s;font-size:${10+(i%4)*4}px">❄</span>`).join('');
+}
+}
+</script>
+</body>
+</html>
