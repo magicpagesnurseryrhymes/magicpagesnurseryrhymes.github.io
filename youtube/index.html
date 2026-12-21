@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Pages - Nursery Rhymes on YouTube</title>
+<meta name="description" content="Watch Chip and the Storyfluffs on YouTube: 3D animated nursery rhymes and kids songs for toddlers and preschoolers.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Magic Pages - Nursery Rhymes on YouTube">
+<meta property="og:description" content="3D animated nursery rhymes and kids songs with Chip and the Storyfluffs.">
+<meta property="og:image" content="https://magicpagesnurseryrhymes.github.io/img/chip_day.webp">
+<link rel="canonical" href="https://www.youtube.com/@magicpagesnurseryrhymes">
+<noscript><meta http-equiv="refresh" content="0;url=https://www.youtube.com/@magicpagesnurseryrhymes"></noscript>
+<style>
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:24px;background:#1c2463;color:#fff;font:17px/1.5 Fredoka,system-ui,sans-serif;text-align:center}
+.card{max-width:380px;width:100%}
+.pic{width:132px;height:132px;margin:0 auto 18px;border-radius:50%;background:#ffc83d;border:5px solid #fff;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.5) translateY(14%)}
+h1{font-size:26px;margin:0 0 6px;line-height:1.15}
+h1 b{color:#ffc83d}
+p{margin:0 0 22px;color:#c3c7ee}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:14px 20px;border-radius:999px;background:#e5383b;color:#fff;font:600 19px Fredoka,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #a5161a}
+.btn svg{width:26px;height:26px}
+.alt{display:inline-block;margin-top:16px;color:#fff;opacity:.85;font-size:15px}
+.hint{display:none;margin-top:18px;font-size:14px;color:#c3c7ee}
+.hint.on{display:block}
+a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="pic"><img src="../img/chip_day.webp" alt="Chip"></div>
+ <h1>Magic Pages <b>Nursery Rhymes</b></h1>
+ <p>Opening our YouTube channel…</p>
+ <a class="btn" id="open" href="https://www.youtube.com/@magicpagesnurseryrhymes"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>Open in YouTube app</a>
+ <a class="alt" href="https://www.youtube.com/@magicpagesnurseryrhymes">Watch in browser instead</a>
+ <div class="hint" id="hint">Didn't open? Tap ••• at the top right and choose “Open in external browser”, then tap the red button again.</div>
+</main>
+<script>
+// No cookies, no analytics, no data collection. Only tries to open the YouTube app.
+(function(){
+ var WEB='https://www.youtube.com/@magicpagesnurseryrhymes';
+ var IOS_APP='youtube://www.youtube.com/@magicpagesnurseryrhymes';
+ var ANDROID_APP='intent://www.youtube.com/@magicpagesnurseryrhymes#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url='+encodeURIComponent(WEB)+';end';
+ var ua=navigator.userAgent||'';
+ var isAndroid=/Android/i.test(ua);
+ var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var inApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/i.test(ua);
+ var btn=document.getElementById('open');
+
+ if(!isAndroid&&!isIOS){location.replace(WEB);return}
+
+ var left=false;
+ function gone(){left=true}
+ document.addEventListener('visibilitychange',function(){if(document.hidden)gone()});
+ window.addEventListener('pagehide',gone);
+ window.addEventListener('blur',gone);
+
+ function tryApp(fallback){
+  left=false;
+  location.href=isAndroid?ANDROID_APP:IOS_APP;
+  if(isIOS){
+   setTimeout(function(){
+    if(left||document.hidden)return;
+    if(inApp){document.getElementById('hint').className='hint on';}
+    if(fallback)location.href=WEB;
+   },1800);
+  }
+ }
+
+ btn.href=isAndroid?ANDROID_APP:IOS_APP;
+ btn.addEventListener('click',function(e){e.preventDefault();tryApp(!inApp)});
+
+ // Automatic attempt on load. Inside the Instagram/TikTok iOS browser stay on the page
+ // so the visitor can tap the button (a tap is more likely to be allowed).
+ tryApp(!(isIOS&&inApp));
+})();
+</script>
+</body>
+</html>
